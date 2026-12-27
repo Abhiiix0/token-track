@@ -1,0 +1,44 @@
+<app-auth-layout>
+  <h1 class="font-display text-4xl font-extrabold">Log in</h1>
+  <p class="mt-2 text-ink/70">Open today's queue.</p>
+
+  <form class="mt-8 space-y-5" (ngSubmit)="submit()">
+    <label class="field-label">
+      Email
+      <input class="field" type="email" name="email" autocomplete="email" placeholder="you@clinic.com"
+             required [(ngModel)]="email" />
+    </label>
+
+    <div>
+      <label class="field-label" for="password">Password</label>
+      <div class="relative">
+        <input class="field pr-12" id="password" [type]="showPassword() ? 'text' : 'password'" name="password" autocomplete="current-password"
+               required [(ngModel)]="password" />
+        <button class="absolute right-1 bottom-1 flex size-10 cursor-pointer items-center justify-center rounded-md
+                       text-ink/60 hover:text-petrol focus-visible:outline-3 focus-visible:outline-petrol"
+                type="button" aria-controls="password"
+                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                (click)="showPassword.set(!showPassword())">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+            @if (showPassword()) {
+              <path d="M3 3l18 18" />
+            }
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    @if (error()) {
+      <p class="alert" role="alert">{{ error() }}</p>
+    }
+
+    <button class="btn" type="submit" [disabled]="loading()">
+      {{ loading() ? 'Logging in...' : 'Log in' }}
+    </button>
+  </form>
+
+  <p class="mt-6 text-sm">New here? <a class="link" routerLink="/">Create an account</a></p>
+</app-auth-layout>

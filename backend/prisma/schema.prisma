@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TicketStatus {
+  WAITING
+  SERVING
+  DONE
+  SKIPPED
+  REMOVED
+}
+
+model Clinic {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  tickets      Ticket[]
+}
+
+model Ticket {
+  id          Int          @id @default(autoincrement())
+  clinic      Clinic       @relation(fields: [clinicId], references: [id])
+  clinicId    Int
+  patientName String
+  phone       String
+  tokenNumber Int
+  lookupCode  String       @unique
+  position    Int
+  status      TicketStatus @default(WAITING)
+  queueDate   DateTime     @default(now()) @db.Date
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@unique([clinicId, queueDate, tokenNumber])
+}

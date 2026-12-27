@@ -1,0 +1,34 @@
+<div class="min-h-dvh lg:grid lg:grid-cols-[1.1fr_1fr]">
+  <aside class="flex flex-col gap-12 overflow-hidden bg-petrol px-6 py-6 text-white lg:px-16 lg:py-12">
+    <p class="font-display text-xl font-extrabold">QueueLive</p>
+
+    <div class="hidden flex-1 flex-col justify-center gap-12 lg:flex">
+      <h2 class="max-w-md font-display text-5xl leading-[1.05] font-semibold text-balance">
+        Your patients don't have to sit and wait.
+      </h2>
+
+      <!-- sample of the ticket a patient sees -->
+      <div class="w-72 animate-ticket self-center rounded-2xl bg-white text-ink" aria-hidden="true">
+        <div class="px-8 pt-6 pb-5 text-center">
+          <p class="text-sm">Your token</p>
+          <p class="font-display text-8xl leading-none font-extrabold tabular-nums">12</p>
+        </div>
+        <div class="tear"></div>
+        <div class="flex items-center justify-between px-8 py-5">
+          <p class="text-sm">Now serving</p>
+          <p class="rounded-md bg-amber px-3 py-1 font-display text-2xl font-extrabold tabular-nums">9</p>
+        </div>
+      </div>
+
+      <p class="max-w-md text-lg text-white/80">
+        They scan a QR code, get a token and follow their turn on their phone.
+      </p>
+    </div>
+  </aside>
+
+  <main class="flex items-center justify-center px-6 py-12">
+    <div class="w-full max-w-sm">
+      <ng-content />
+    </div>
+  </main>
+</div>

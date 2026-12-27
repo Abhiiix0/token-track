@@ -1,0 +1,27 @@
+<div class="min-h-dvh">
+  <header class="flex items-center justify-between bg-petrol px-6 py-4 text-white lg:px-16">
+    <p class="font-display text-xl font-extrabold">QueueLive</p>
+    <button class="cursor-pointer rounded-lg border border-white/40 px-4 py-2 font-bold hover:bg-white/10
+                   focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-amber"
+            type="button" (click)="logout()">
+      Log out
+    </button>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    @if (user.isLoading()) {
+      <p>Loading...</p>
+    } @else if (user.error()) {
+      <p class="alert" role="alert">Could not load your account.</p>
+      <button class="link mt-4 cursor-pointer" type="button" (click)="user.reload()">Try again</button>
+    } @else if (user.hasValue()) {
+      <h1 class="font-display text-4xl font-extrabold">{{ user.value().name }}</h1>
+      <p class="mt-2 text-ink/70">Logged in as {{ user.value().email }}</p>
+
+      <div class="mt-8 rounded-2xl border border-ink/10 bg-white px-6 py-10 text-center">
+        <p class="font-bold">No patients in the queue yet</p>
+        <p class="mt-1 text-sm text-ink/70">Today's tickets will show here.</p>
+      </div>
+    }
+  </main>
+</div>
