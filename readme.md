@@ -1,4 +1,4 @@
-# QueueLive
+# TrackToken
  
 Real-time queue management for clinics. Patients scan a QR code, get a token and track their turn live on their phone, so they don't have to sit in a waiting room.
  
