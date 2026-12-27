@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import { db } from "../db.ts";
 import { AppError } from "../errors/app-error.ts";
 import { Prisma } from "../generated/prisma/client.ts";
+import { slugify, withSuffix } from "../utils/slug.ts";
 
 export const createUser = async (req: Request, res: Response) => {
   const { name, email, password } = req.body ?? {};
@@ -20,17 +21,30 @@ export const createUser = async (req: Request, res: Response) => {
 
   const passwordHash = await bcrypt.hash(password, 12);
 
-  try {
-    const user = await db.clinic.create({
-      data: { name: name.trim(), email: email.trim().toLowerCase(), passwordHash },
-      select: { id: true, name: true, email: true, createdAt: true }, // never return the hash
-    });
-    res.status(201).json(user);
-  } catch (err) {
-    // P2002 = unique constraint failed
-    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
-      throw new AppError(409, "Email is already registered");
+  const cleanEmail = email.trim().toLowerCase();
+  const base = slugify(name);
+
+  // two clinics can share a name, so try again with a number if the slug is taken
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const user = await db.clinic.create({
+        data: {
+          name: name.trim(),
+          slug: attempt === 0 ? base : withSuffix(base),
+          email: cleanEmail,
+          passwordHash,
+        },
+        select: { id: true, name: true, slug: true, email: true, createdAt: true }, // never return the hash
+      });
+      res.status(201).json(user);
+      return;
+    } catch (err) {
+      // P2002 = unique constraint failed: either the email or the slug
+      if (!(err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002")) throw err;
+      if (await db.clinic.findUnique({ where: { email: cleanEmail }, select: { id: true } })) {
+        throw new AppError(409, "Email is already registered");
+      }
     }
-    throw err;
   }
+  throw new AppError(409, "Could not create a link for this name, please try again");
 };

@@ -1,4 +1,4 @@
-import { Component, resource, signal } from '@angular/core';
+import { Component, computed, input, resource, signal } from '@angular/core';
 import { toDataURL } from 'qrcode';
 
 // the QR code and link a clinic gives to patients
@@ -7,12 +7,17 @@ import { toDataURL } from 'qrcode';
   templateUrl: './join-qr.html',
 })
 export class JoinQr {
-  link = `${location.origin}/join`;
-  qr = resource({ loader: () => toDataURL(this.link, { width: 320, margin: 1 }) });
+  slug = input.required<string>();
+
+  link = computed(() => `${location.origin}/join/${this.slug()}`);
+  qr = resource({
+    params: () => this.link(),
+    loader: ({ params }) => toDataURL(params, { width: 320, margin: 1 }),
+  });
   copied = signal(false);
 
   async copy() {
-    await navigator.clipboard.writeText(this.link);
+    await navigator.clipboard.writeText(this.link());
     this.copied.set(true);
   }
 }

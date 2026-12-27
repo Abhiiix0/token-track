@@ -34,7 +34,7 @@ export const login = async (req: Request, res: Response) => {
 export const me = async (req: Request, res: Response) => {
   const user = await db.clinic.findUnique({
     where: { id: res.locals.clinicId },
-    select: { id: true, name: true, email: true },
+    select: { id: true, name: true, slug: true, email: true },
   });
   if (!user) throw new AppError(401, "Please log in");
 

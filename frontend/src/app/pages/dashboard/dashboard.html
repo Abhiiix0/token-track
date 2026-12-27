@@ -91,6 +91,8 @@
       }
     </div>
 
-    <app-join-qr />
+    @if (user.hasValue()) {
+      <app-join-qr [slug]="user.value().slug" />
+    }
   </main>
 </div>

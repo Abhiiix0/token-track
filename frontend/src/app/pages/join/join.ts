@@ -1,5 +1,5 @@
 import { httpResource } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PatientLayout } from '../../components/patient-layout/patient-layout';
@@ -15,7 +15,10 @@ export class Join {
   private tickets = inject(TicketService);
   private router = inject(Router);
 
-  clinic = httpResource<{ id: number; name: string }>(() => '/api/clinic');
+  slug = input.required<string>(); // from /join/:slug
+  clinic = httpResource<{ id: number; name: string }>(
+    () => `/api/clinics/${encodeURIComponent(this.slug())}`,
+  );
 
   name = signal('');
   phone = signal('');

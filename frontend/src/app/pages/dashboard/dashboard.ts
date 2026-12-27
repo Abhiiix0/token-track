@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { ClinicHeader } from '../../components/clinic-header/clinic-header';
 import { JoinQr } from '../../components/join-qr/join-qr';
 import { TicketNote } from '../../components/ticket-note/ticket-note';
-import { errorMessage } from '../../services/auth.service';
+import { User, errorMessage } from '../../services/auth.service';
 import { QueueTicket, TicketService, TicketStatus } from '../../services/ticket.service';
 
 @Component({
@@ -16,6 +16,7 @@ import { QueueTicket, TicketService, TicketStatus } from '../../services/ticket.
 export class Dashboard {
   private api = inject(TicketService);
 
+  user = httpResource<User>(() => '/api/auth/me'); // for the join link
   tickets = httpResource<QueueTicket[]>(() => '/api/admin/tickets');
 
   private all = computed(() => (this.tickets.hasValue() ? this.tickets.value() : []));

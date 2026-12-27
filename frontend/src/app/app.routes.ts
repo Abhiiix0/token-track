@@ -14,8 +14,7 @@ export const routes: Routes = [
   { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
   { path: 'history', component: History, canActivate: [authGuard] },
   // patient (no account needed)
-  { path: 'join', component: Join },
-  { path: 'join/:id', redirectTo: 'join' }, // old links and QR codes
+  { path: 'join/:slug', component: Join },
   { path: 'ticket/:code', component: Ticket },
   { path: '**', redirectTo: '' },
 ];

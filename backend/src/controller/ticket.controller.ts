@@ -10,9 +10,12 @@ import {
   today,
 } from "../utils/queue.ts";
 
-// public: the join page needs the clinic. This app serves one clinic: the first account
+// public: the join page finds the clinic from the slug in its link
 export const getClinic = async (req: Request, res: Response) => {
-  const clinic = await db.clinic.findFirst({ orderBy: { id: "asc" }, select: { id: true, name: true } });
+  const clinic = await db.clinic.findUnique({
+    where: { slug: String(req.params.slug).toLowerCase() },
+    select: { id: true, name: true },
+  });
   if (!clinic) throw new AppError(404, "Clinic not found");
   res.json(clinic);
 };
@@ -62,7 +65,7 @@ export const getTicket = async (req: Request, res: Response) => {
 
   const ticket = await db.ticket.findUnique({
     where: { lookupCode },
-    include: { clinic: { select: { id: true, name: true } } },
+    include: { clinic: { select: { id: true, name: true, slug: true } } },
   });
   if (!ticket) throw new AppError(404, "Ticket not found");
 

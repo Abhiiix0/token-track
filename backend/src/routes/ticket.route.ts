@@ -4,7 +4,7 @@ import { getClinic, getTicket, joinQueue } from "../controller/ticket.controller
 // public routes for patients
 const route = Router();
 
-route.get("/clinic", getClinic);
+route.get("/clinics/:slug", getClinic);
 route.post("/clinics/:clinicId/tickets", joinQueue);
 route.get("/tickets/:lookupCode", getTicket);
 

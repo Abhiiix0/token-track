@@ -48,7 +48,7 @@
       {{ ticket.isLoading() ? 'Checking...' : 'Check again' }}
     </button>
     <p class="mt-4 text-center text-sm">
-      <a class="link" routerLink="/join">Back to the clinic</a>
+      <a class="link" [routerLink]="['/join', t.clinic.slug]">Back to the clinic</a>
     </p>
   } @else if (ticket.error()) {
     <p class="alert" role="alert">We couldn't load ticket {{ code() }}. Check the code and try again.</p>

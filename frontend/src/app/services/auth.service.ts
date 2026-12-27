@@ -5,6 +5,7 @@ import { tap } from 'rxjs';
 export interface User {
   id: number;
   name: string;
+  slug: string;
   email: string;
 }
 

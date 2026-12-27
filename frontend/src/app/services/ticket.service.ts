@@ -21,7 +21,7 @@ export interface PatientTicket {
   patientName: string;
   status: TicketStatus;
   expired: boolean;
-  clinic: { id: number; name: string };
+  clinic: { id: number; name: string; slug: string };
   nowServing: number | null;
   peopleAhead: number;
   estimatedMinutes: number;

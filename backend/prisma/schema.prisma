@@ -18,6 +18,7 @@ enum TicketStatus {
 model Clinic {
   id           Int      @id @default(autoincrement())
   name         String
+  slug         String   @unique @default(dbgenerated("substr(md5((random())::text), 1, 10)")) // used in the join link
   email        String   @unique
   passwordHash String
   createdAt    DateTime @default(now())
