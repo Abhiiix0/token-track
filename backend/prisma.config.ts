@@ -1,9 +1,11 @@
-import { defineConfig, env } from "prisma/config";
+import { existsSync } from "node:fs";
+import { defineConfig } from "prisma/config";
 
-process.loadEnvFile();
+// .env exists only on your machine; in Docker the variables come from the server
+if (existsSync(".env")) process.loadEnvFile();
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: { path: "prisma/migrations" },
-  datasource: { url: env("DB") },
+  datasource: { url: process.env.DB ?? "" },
 });
