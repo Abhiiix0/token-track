@@ -1,8 +1,8 @@
 FROM node:24-slim
 WORKDIR /app
 
-# Prisma needs openssl to run migrations
-RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+# Prisma needs openssl to run migrations; Coolify's health check needs curl
+RUN apt-get update && apt-get install -y --no-install-recommends openssl curl && rm -rf /var/lib/apt/lists/*
 
 COPY package*.json ./
 RUN npm ci
