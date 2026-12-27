@@ -30,6 +30,7 @@ model Ticket {
   clinicId    Int
   patientName String
   phone       String
+  note        String? // written by the clinic, never shown to patients
   tokenNumber Int
   lookupCode  String       @unique
   position    Int

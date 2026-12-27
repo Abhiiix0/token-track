@@ -1,0 +1,23 @@
+<header class="bg-petrol text-white">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-8 gap-y-3 px-6 py-4">
+    <div>
+      <p class="font-display text-xl font-extrabold">QueueLive</p>
+      @if (user.hasValue()) {
+        <p class="text-sm text-white/80">{{ user.value().name }}</p>
+      }
+    </div>
+
+    <nav class="flex gap-2 font-bold">
+      <a class="rounded-lg px-3 py-2 hover:bg-white/10" routerLink="/dashboard"
+         routerLinkActive="bg-white/15" ariaCurrentWhenActive="page">Queue</a>
+      <a class="rounded-lg px-3 py-2 hover:bg-white/10" routerLink="/history"
+         routerLinkActive="bg-white/15" ariaCurrentWhenActive="page">History</a>
+    </nav>
+
+    <button class="ml-auto cursor-pointer rounded-lg border border-white/40 px-4 py-2 font-bold hover:bg-white/10
+                   focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-amber"
+            type="button" (click)="logout()">
+      Log out
+    </button>
+  </div>
+</header>

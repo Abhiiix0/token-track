@@ -1,0 +1,59 @@
+<app-patient-layout>
+  @if (ticket.hasValue()) {
+    @let t = ticket.value();
+
+    <h1 class="font-display text-2xl font-extrabold">{{ t.clinic.name }}</h1>
+    <p class="mt-1 text-ink/70">{{ t.patientName }}</p>
+
+    <div class="card mt-6 text-center">
+      <p class="text-sm">Your token</p>
+      <p class="font-display text-8xl font-extrabold tabular-nums">{{ t.tokenNumber }}</p>
+
+      <p class="mt-4 rounded-lg px-4 py-3 font-bold" role="status"
+         [class]="t.status === 'SERVING' && !t.expired ? 'bg-amber' : 'bg-mist'">
+        @if (t.expired) {
+          This ticket is from an earlier day.
+        } @else {
+          @switch (t.status) {
+            @case ('WAITING') {
+              {{ t.peopleAhead === 0 ? "You're next." : t.peopleAhead + ' ahead of you' }}
+            }
+            @case ('SERVING') { It's your turn. Please go in. }
+            @case ('DONE') { Your visit is complete. }
+            @case ('SKIPPED') { You were skipped. Please speak to the front desk. }
+            @case ('REMOVED') { This ticket was removed from the queue. }
+          }
+        }
+      </p>
+
+      @if (!t.expired && t.status === 'WAITING') {
+        <dl class="mt-6 grid grid-cols-2 gap-4">
+          <div>
+            <dt class="text-sm text-ink/70">Now serving</dt>
+            <dd class="font-display text-3xl font-extrabold tabular-nums">{{ t.nowServing ?? '–' }}</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-ink/70">Estimated wait</dt>
+            <dd class="font-display text-3xl font-extrabold tabular-nums">{{ t.estimatedMinutes }} min</dd>
+          </div>
+        </dl>
+      }
+    </div>
+
+    <p class="mt-4 text-center text-sm">
+      Ticket code <strong class="tracking-wider">{{ t.lookupCode }}</strong>. Save it to open this again.
+    </p>
+
+    <button class="btn mt-6" type="button" [disabled]="ticket.isLoading()" (click)="ticket.reload()">
+      {{ ticket.isLoading() ? 'Checking...' : 'Check again' }}
+    </button>
+    <p class="mt-4 text-center text-sm">
+      <a class="link" routerLink="/join">Back to the clinic</a>
+    </p>
+  } @else if (ticket.error()) {
+    <p class="alert" role="alert">We couldn't load ticket {{ code() }}. Check the code and try again.</p>
+    <button class="btn-small mt-4" type="button" (click)="ticket.reload()">Try again</button>
+  } @else {
+    <p>Loading...</p>
+  }
+</app-patient-layout>

@@ -1,0 +1,8 @@
+<section class="card flex flex-col items-center gap-3 text-center">
+  <h2 class="font-bold">Patients scan to join</h2>
+  @if (qr.hasValue()) {
+    <img class="size-40" [src]="qr.value()" alt="QR code for the join page" />
+  }
+  <a class="link text-sm break-all" [href]="link" target="_blank" rel="noopener">{{ link }}</a>
+  <button class="btn-small" type="button" (click)="copy()">{{ copied() ? 'Copied' : 'Copy link' }}</button>
+</section>

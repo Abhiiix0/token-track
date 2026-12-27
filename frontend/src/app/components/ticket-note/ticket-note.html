@@ -1,0 +1,20 @@
+@if (editing()) {
+  <form class="mt-2 space-y-2" (ngSubmit)="save()">
+    <textarea class="field !mt-0 text-sm" name="note" rows="3" maxlength="500" aria-label="Note"
+              placeholder="Note for this visit" [(ngModel)]="draft"></textarea>
+    @if (error()) {
+      <p class="alert" role="alert">{{ error() }}</p>
+    }
+    <div class="flex gap-2">
+      <button class="btn-small" type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save note' }}</button>
+      <button class="btn-small" type="button" [disabled]="saving()" (click)="editing.set(false)">Cancel</button>
+    </div>
+  </form>
+} @else {
+  @if (saved()) {
+    <p class="mt-2 rounded-lg bg-mist px-3 py-2 text-sm break-words whitespace-pre-line">{{ saved() }}</p>
+  }
+  <button class="link mt-1 cursor-pointer text-sm" type="button" (click)="edit()">
+    {{ saved() ? 'Edit note' : 'Add note' }}
+  </button>
+}

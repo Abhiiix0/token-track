@@ -1,6 +1,8 @@
 import Express from "express";
 import route from "./src/routes/user.route.ts"
 import authRoute from "./src/routes/auth.route.ts";
+import ticketRoute from "./src/routes/ticket.route.ts";
+import adminRoute from "./src/routes/admin.route.ts";
 import { errorHandler } from "./src/errors/error-handler.ts";
 import { connectDb } from "./src/db.ts";
 const app = Express()
@@ -12,6 +14,8 @@ app.get('/', (req, res) => {
 });
 app.use("/api", route)
 app.use("/api/auth", authRoute)
+app.use("/api/admin", adminRoute)
+app.use("/api", ticketRoute)
 
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });

@@ -46,3 +46,12 @@
   .tear::before { @apply -left-3; }
   .tear::after { @apply -right-3; }
 }
+
+@layer components {
+  .card { @apply rounded-2xl border border-ink/10 bg-white p-6; }
+  .btn-small {
+    @apply cursor-pointer rounded-lg border border-ink/20 bg-white px-3 py-1.5 text-sm font-bold
+      hover:border-petrol hover:text-petrol focus-visible:outline-3 focus-visible:outline-petrol
+      disabled:cursor-wait disabled:opacity-50;
+  }
+}
